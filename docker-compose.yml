@@ -1,0 +1,15 @@
+services:
+  agent-engine:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: speculative_agent_engine
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app      
+    environment:
+      - PYTHONUNBUFFERED=1
+      - PYTHONDONTWRITEBYTECODE=1
+    command: watchmedo auto-restart --directory=. --pattern="*.py" --recursive python main.py
+    restart: unless-stopped
